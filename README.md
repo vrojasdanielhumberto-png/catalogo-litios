@@ -7,3 +7,5 @@ Página del catálogo: https://vrojasdanielhumberto-png.github.io/catalogo-litio
 - `app.js`, `estilo.css`, `index.html`: la página.
 - `img/`: fotos completas de cada colección (`g-*`) y video de portada.
 - `video/`: proyecto HyperFrames del video. `py generar.py` escribe las dos versiones; se renderiza con `npx hyperframes render` dentro de cada carpeta.
+
+Al publicar un cambio, sube el número de versión en `version.txt` y en `index.html` (`data-v` y `?v=`): así los celulares que tenían la página guardada cargan la nueva.

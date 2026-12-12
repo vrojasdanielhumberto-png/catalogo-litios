@@ -28,17 +28,13 @@ CATALOGO.forEach((f, orden) => {
       `<button class="cuadro" style="aspect-ratio:${w}/${h}" aria-label="Ampliar foto: ${alt}"><img src="img/${a}.webp" width="${w}" height="${h}" loading="${orden ? "lazy" : "eager"}" alt="${alt}"><span class="luz"></span></button>`).join("")}</div>
     <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
-      ${uno ? `<p class="codigo"></p>` : `<ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
+      ${uno ? `<p class="codigo"></p><p class="ayuda">Toca + para agregar a tu pedido.</p>` : `<p class="ayuda">Toca + en cada color que quieras pedir.</p><ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
       ${uno ? `<div class="poner grande"></div>` : ""}</div>`;
   $("#catalogo").append(s);
   s.querySelectorAll(".tallas button").forEach((b, n) => b.onclick = () => { estado[f.id].t = n; pintar(f); });
   s.querySelectorAll(".colores li > button").forEach((b, n) => b.onclick = () => {
     const e = estado[f.id]; e.i = e.i === n ? null : n; pintar(f);
-    // en celular, muestra la foto donde cayó la luz si quedó fuera de la pantalla
-    if (e.i !== null) {
-      const c = s.querySelectorAll(".cuadro")[f.items[n].f || 0], r = c.getBoundingClientRect();
-      if (r.bottom < innerHeight * .35 || r.top > innerHeight * .75) c.scrollIntoView({ block: "center" });
-    }
+    avisarFoto(f);
   });
   s.querySelectorAll(".cuadro").forEach((b, n) => b.onclick = () => {
     $("#l-img").src = `img/${f.fotos[n][0]}.webp`; $("#l-img").alt = f.fotos[n][3]; $("#l-img").className = "";
@@ -60,11 +56,13 @@ function pintar(f) {
   if (cod) cod.textContent = `${it.c}, código ${it.ref[t]}`;
   // la luz se posa sobre la pieza elegida; la foto nunca se recorta
   s.querySelectorAll(".luz").forEach((l, n) => {
-    const aqui = it && it.luz && (it.f || 0) === n;
-    const [x, y, rx, ry] = aqui ? it.luz : it && it.luz ? [50, 50, 1, 1] : [50, 50, 90, 90];
+    const hay = !!(it && it.luz), aqui = hay && (it.f || 0) === n;
+    l.classList.toggle("apagada", hay && !aqui);   // la otra foto se oscurece pareja, sin punto de luz
+    l.style.setProperty("--sombra", aqui ? 1 : 0);
+    if (hay && !aqui) return;
+    const [x, y, rx, ry] = aqui ? it.luz : [50, 50, 90, 90];
     l.style.setProperty("--x", x + "%"); l.style.setProperty("--y", y + "%");
     l.style.setProperty("--rx", rx * 1.35 + "%"); l.style.setProperty("--ry", ry * 1.35 + "%");
-    l.style.setProperty("--sombra", it && it.luz ? 1 : 0);
   });
   s.querySelectorAll(".poner").forEach((c, n) => ponerControl(c, f, n));
 }
@@ -96,23 +94,50 @@ function sumar(r, n) {
   try { localStorage.setItem("litios-pedido", JSON.stringify(pedido)); } catch {}
   pintarPedido(); CATALOGO.forEach(pintar);
 }
-// "Agregar" se convierte en − cantidad + apenas la pieza entra al pedido
+// Unidades de cada pieza: − cantidad +, siempre a la vista
 function ponerControl(c, f, n) {
   const i = f.items[n], r = i.ref[estado[f.id].t], hay = pedido[r] || 0, que = `${nombreDe(PIEZAS[r])}, ${i.c.toLowerCase()}`;
-  const cambiar = (d, cual) => {
-    if (f.items.length > 1) estado[f.id].i = n;   // la luz va a la pieza que se agrega
-    sumar(r, d);
-    (c.querySelector(cual) || c.querySelector("button")).focus({ preventScroll: true });
-  };
-  if (!hay) {
-    c.innerHTML = `<button class="agregar" aria-label="Agregar ${que}">Agregar</button>`;
-    c.firstChild.onclick = () => cambiar(1, ".mas");
-  } else {
-    c.innerHTML = `<div class="cantidad"><button class="menos" aria-label="Quitar uno: ${que}">−</button><output>${hay}</output><button class="mas" aria-label="Agregar uno: ${que}">+</button></div>`;
-    c.querySelector(".menos").onclick = () => cambiar(-1, ".menos");
-    c.querySelector(".mas").onclick = () => cambiar(1, ".mas");
+  if (!c.firstChild) {
+    c.innerHTML = `<div class="cantidad"><button class="menos">−</button><output></output><button class="mas">+</button></div>`;
+    c.querySelectorAll("button").forEach((b, k) => b.onclick = () => {
+      const e = estado[f.id];
+      if (f.items.length > 1) e.i = n;   // la luz va a la pieza que se agrega
+      sumar(i.ref[e.t], k ? 1 : -1);
+      avisarFoto(f);
+    });
   }
+  c.classList.toggle("con", hay > 0);
+  c.querySelector("output").textContent = hay;
+  c.querySelector(".menos").disabled = !hay;
+  c.querySelector(".menos").setAttribute("aria-label", "Quitar uno: " + que);
+  c.querySelector(".mas").setAttribute("aria-label", "Agregar uno: " + que);
 }
+
+// La página nunca se mueve sola: si la foto quedó arriba, una flecha ofrece ir a verla y volver
+let guia = null, relojGuia;
+function cerrarGuia() { guia = null; clearTimeout(relojGuia); $("#flecha").hidden = true; }
+const tapada = c => c.getBoundingClientRect().bottom < innerHeight * .3;
+function avisarFoto(f) {
+  const i = estado[f.id].i, foto = i !== null && document.querySelectorAll(`#${f.id} .cuadro`)[f.items[i].f || 0];
+  if (f.items.length === 1 || !foto || !tapada(foto)) return cerrarGuia();
+  guia = { foto };
+  $("#flecha").textContent = "↑ Mira el color aquí arriba"; $("#flecha").hidden = false;
+  clearTimeout(relojGuia); relojGuia = setTimeout(cerrarGuia, 7000);
+}
+$("#flecha").onclick = () => {
+  if (guia.volver !== undefined) { scrollTo({ top: guia.volver }); return cerrarGuia(); }
+  clearTimeout(relojGuia);
+  guia.volver = scrollY;
+  guia.foto.scrollIntoView({ block: "center" });
+  $("#flecha").textContent = "↓ Volver a los colores";
+};
+addEventListener("scroll", () => {
+  if (!guia) return;
+  const fuera = tapada(guia.foto);
+  if (guia.volver === undefined) { if (!fuera) cerrarGuia(); }
+  else if (!fuera) guia.llego = true;
+  else if (guia.llego) cerrarGuia();
+}, { passive: true });
 
 function pintarPedido() {
   const l = Object.entries(pedido);
@@ -147,3 +172,14 @@ $("#p-cerrar").onclick = $("#p-seguir").onclick = () => $("#pedido").close();
 $("#pedido").onclick = e => { if (e.target.id === "pedido") e.target.close(); };
 $("#p-vaciar").onclick = () => { pedido = {}; try { localStorage.removeItem("litios-pedido"); } catch {} pintarPedido(); CATALOGO.forEach(pintar); $("#p-cerrar").focus(); };
 pintarPedido(); CATALOGO.forEach(pintar);
+
+// Si el celular tenía guardada una versión vieja, carga la nueva
+const VERSION = document.documentElement.dataset.v;
+function revisarVersion() {
+  fetch("version.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(n => {
+    n = n.trim();
+    if (/^\d+$/.test(n) && +n > +VERSION && !location.search.includes("v=" + n)) location.replace("?v=" + n + location.hash);
+  }).catch(() => {});
+}
+revisarVersion();
+addEventListener("pageshow", e => { if (e.persisted) revisarVersion(); });
