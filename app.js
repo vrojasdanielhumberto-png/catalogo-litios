@@ -20,7 +20,7 @@ try {
 const tarjeta = f => {
   const [a, w, h] = f.fotos[0], menor = Math.min(...f.tallas.map(t => t.precio)), n = f.items.length;
   return `<li><a href="#${f.id}"><span class="cuadro" style="--tono:${f.tono}"><img src="img/${a}.webp" width="${w}" height="${h}" alt=""></span>
-    <b>${f.nombre}</b><span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : "Dragón bordado"}</span></a></li>`;
+    <b>${f.nombre}</b>${f.nota ? `<span>${f.nota}</span>` : ""}<span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : "Dragón bordado"}</span></a></li>`;
 };
 
 CATALOGO.forEach(f => {
@@ -33,7 +33,7 @@ CATALOGO.forEach(f => {
   s.style.setProperty("--tono", f.tono); s.dataset.tono = f.tono;
   s.innerHTML = `<div class="fotos">${f.fotos.map(([a, w, h, alt]) =>
       `<button class="cuadro" style="--r:${(w / h).toFixed(4)}" aria-label="Ampliar foto: ${alt}"><span class="foto"><img src="img/${a}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}"><span class="luz"></span></span></button>`).join("")}</div>
-    <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío<span>Solo la funda, no incluye el cristal</span></p>
+    <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío${f.nota ? `<span class="medida">${f.nota}</span>` : ""}<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
       ${uno ? `<p class="codigo"></p><p class="ayuda">Toca + para agregar a tu pedido.</p>` : `<p class="ayuda">Toca + en cada color que quieras pedir.</p><ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
       ${uno ? `<div class="poner grande"></div>` : ""}</div>`;

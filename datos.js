@@ -5,7 +5,7 @@ const WHATSAPP = "573102485336";
 /* fotos: archivo en img/, ancho y alto, y qué muestra.
    luz: dónde está cada pieza en su foto, en % (x, y, medio ancho, medio alto). f = número de foto. */
 const CATALOGO = [
-  { id: "satin", corto: "Satín", grupo: "varas", tono: "#2b100b", nombre: "Vara 30 cm satín con cordón",
+  { id: "satin", corto: "Satín", grupo: "varas", tono: "#2b100b", nombre: "Vara 30 cm satín con cordón", nota: "Para vara larga de 30 cm",
     fotos: [["g-satin", 1800, 1094, "Cuatro fundas de satín para vara: azul rey, champaña, verde petróleo y vinotinto"]],
     tallas: [{ n: "", precio: 120000 }],
     items: [
@@ -13,7 +13,7 @@ const CATALOGO = [
       { c: "Champaña", hex: "#dcc1a0", ref: ["VA102"], luz: [36, 42, 17, 41] },
       { c: "Verde petróleo", hex: "#0c5a63", ref: ["VA103"], luz: [64, 43, 18, 40] },
       { c: "Vinotinto", hex: "#8c1a30", ref: ["VA104"], luz: [78, 54, 25, 36] } ] },
-  { id: "tela", corto: "Tela", grupo: "varas", tono: "#111b3d", nombre: "Vara 30 cm tela con cremallera",
+  { id: "tela", corto: "Tela", grupo: "varas", tono: "#111b3d", nombre: "Vara 30 cm tela con cremallera", nota: "Para vara larga de 30 cm",
     fotos: [["g-tela1", 1800, 1547, "Fundas de tela para vara en amarillo, azul cielo, menta y azul oscuro"],
             ["g-tela2", 1714, 1792, "Fundas de tela para vara en ocre, naranja y beige"]],
     tallas: [{ n: "", precio: 110000 }],
@@ -25,7 +25,7 @@ const CATALOGO = [
       { c: "Ocre", hex: "#c0782f", ref: ["VA205"], f: 1, luz: [29, 62, 12, 38] },
       { c: "Naranja", hex: "#f4481a", ref: ["VA206"], f: 1, luz: [52, 62, 13, 32] },
       { c: "Beige", hex: "#cdbba6", ref: ["VA207"], f: 1, luz: [74, 66, 13, 40] } ] },
-  { id: "diosas", corto: "Diosas", grupo: "varas", tono: "#0f2a22", nombre: "Vara Diosas",
+  { id: "diosas", corto: "Diosas", grupo: "varas", tono: "#0f2a22", nombre: "Vara Diosas 30 cm", nota: "Para vara larga de 30 cm",
     fotos: [["g-diosas", 932, 1792, "Cuatro fundas Vara Diosas a dos colores, alrededor de una imagen de la Virgen"]],
     tallas: [{ n: "", precio: 100000 }],
     items: [
@@ -33,6 +33,12 @@ const CATALOGO = [
       { c: "Verde y fucsia", hex: "#0f6a45", hex2: "#d5187f", ref: ["VA302"], luz: [73, 43, 18, 22] },
       { c: "Azul y fucsia", hex: "#23479b", hex2: "#d5187f", ref: ["VA303"], luz: [23, 78, 21, 21] },
       { c: "Azul noche y lila", hex: "#3a4668", hex2: "#8da5e0", ref: ["VA304"], luz: [80, 78, 23, 21] } ] },
+  { id: "vara15", corto: "15 cm", grupo: "varas", tono: "#12323f", nombre: "Vara 15 cm tela", nota: "Para vara de 15 cm",
+    fotos: [["g-vara15", 900, 1600, "Dos fundas de tela para vara de 15 cm: azul cielo y amarillo"]],
+    tallas: [{ n: "", precio: 100000 }],
+    items: [
+      { c: "Azul cielo", hex: "#3bb0d8", ref: ["VA401"], luz: [25, 53, 21, 38] },
+      { c: "Amarillo", hex: "#f2a227", ref: ["VA402"], luz: [64, 55, 21, 36] } ] },
   { id: "portal", corto: "Colores", grupo: "portales", tono: "#0b2e2b", nombre: "Portal",
     fotos: [["g-portal", 1800, 1056, "Nueve fundas para portal en ocho colores, con dos portales de cristal al frente"]],
     tallas: [{ n: "Grande", precio: 140000 }, { n: "Pequeño", precio: 120000 }],

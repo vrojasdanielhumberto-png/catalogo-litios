@@ -76,6 +76,7 @@ main,.coleccion,.fotos{background-color:inherit}
 .precio{margin-top:1rem;font-size:1.05rem;color:var(--bruma)}
 .precio b{font-weight:500;font-size:1.7rem;color:var(--hilo);font-variant-numeric:tabular-nums;margin-right:.5rem}
 .precio span{display:block;margin-top:.2rem}
+.precio .medida{color:var(--claro);font-weight:600}
 .p-nota{color:var(--bruma);margin:-.5rem 0 1.1rem}
 .tallas{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1rem}
 .tallas button{padding:.6rem 0;min-height:44px;color:var(--bruma);border-bottom:1px solid transparent}
@@ -144,6 +145,8 @@ footer{padding-bottom:6.5rem!important}
  #barra p{display:grid}
  #barra b{line-height:1.1}
  #vitrina li{--n:2}
+ #hermanos{gap:.45rem;padding-inline:.6rem}
+ #hermanos a{padding:0 .95rem}
  .coleccion,.coleccion.ancha,.coleccion.alta,.coleccion.alta.inversa{--alto:36svh;grid-template-columns:minmax(0,1fr);padding-inline:0;gap:1.1rem}
  .coleccion .ficha{padding-inline:var(--borde);max-width:none}
  .coleccion.alta.inversa .fotos{order:0}
