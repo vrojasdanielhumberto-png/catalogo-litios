@@ -2,3 +2,4 @@ video/*.mp4
 video/*/assets/
 video/*/renders/
 video/*/.hyperframes/
+BLUEPRINT.md
