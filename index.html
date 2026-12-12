@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a36'/%3E%3Cpath d='M11 7v17h11' fill='none' stroke='%23e2b34a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Italiana&display=swap">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <header class="portada">
@@ -32,11 +32,27 @@
 <main id="catalogo"><noscript>Activa JavaScript para ver el catálogo.</noscript></main>
 <footer><p class="marca">Litios</p><p>Precios en pesos colombianos, sin envío.</p></footer>
 
+<button id="abrir-pedido" hidden></button>
+
+<dialog id="pedido" aria-labelledby="p-titulo">
+  <div class="p-hoja">
+    <button id="p-cerrar" class="cerrar" aria-label="Cerrar">×</button>
+    <h2 id="p-titulo">Mi pedido</h2>
+    <p id="p-vacio">Tu pedido está vacío. Elige un color y agrégalo.</p>
+    <ul id="p-lista"></ul>
+    <div id="p-final">
+      <p class="p-total"><span>Total sin envío</span><b id="p-total"></b></p>
+      <a id="p-enviar" class="pedir" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <p class="p-otros"><button id="p-seguir">Seguir mirando</button><button id="p-vaciar">Vaciar pedido</button></p>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="lupa" aria-label="Foto ampliada">
-  <button id="l-cerrar" aria-label="Cerrar">×</button>
+  <button id="l-cerrar" class="cerrar" aria-label="Cerrar">×</button>
   <div class="l-marco"><img id="l-img" alt=""></div>
 </dialog>
-<script src="datos.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="datos.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

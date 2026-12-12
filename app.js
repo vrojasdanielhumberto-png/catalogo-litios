@@ -3,6 +3,10 @@ const pesos = n => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 const muestra = i => i.hex2 ? `linear-gradient(90deg, ${i.hex} 50%, ${i.hex2} 50%)` : i.hex;
 const estado = {};   // por colección: { t: tamaño elegido, i: color elegido o null }
 
+// Cada código apunta a su producto, color y tamaño
+const PIEZAS = {};
+CATALOGO.forEach(f => f.items.forEach(i => i.ref.forEach((r, t) => PIEZAS[r] = { f, i, t, precio: f.tallas[t].precio })));
+
 CATALOGO.forEach((f, orden) => {
   const uno = f.items.length === 1;
   estado[f.id] = { t: 0, i: uno ? 0 : null };
@@ -16,7 +20,7 @@ CATALOGO.forEach((f, orden) => {
     <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío</p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
       ${uno ? `<p class="codigo"></p>` : `<ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}</span><span class="ref"></span></button></li>`).join("")}</ul>`}
-      <a class="pedir" target="_blank" rel="noopener"></a></div>`;
+      <button class="pedir"></button></div>`;
   $("#catalogo").append(s);
   s.querySelectorAll(".tallas button").forEach((b, n) => b.onclick = () => { estado[f.id].t = n; pintar(f); });
   s.querySelectorAll(".colores button").forEach((b, n) => b.onclick = () => {
@@ -53,10 +57,10 @@ function pintar(f) {
     l.style.setProperty("--rx", rx * 1.35 + "%"); l.style.setProperty("--ry", ry * 1.35 + "%");
     l.style.setProperty("--sombra", it && it.luz ? 1 : 0);
   });
-  const a = s.querySelector(".pedir");
-  a.textContent = it && f.items.length > 1 ? `Pedir en ${it.c.toLowerCase()}` : "Pedir por WhatsApp";
-  const msg = `Hola, me interesa ${f.nombre}${tam ? " " + tam : ""}${it ? `, ${it.c.toLowerCase()} (código ${it.ref[t]})` : ""}, de ${precio} sin envío.`;
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  const b = s.querySelector(".pedir");
+  b.disabled = !it;
+  b.textContent = !it ? "Elige un color" : f.items.length > 1 ? `Agregar ${it.c.toLowerCase()}` : "Agregar al pedido";
+  b.onclick = () => { sumar(it.ref[t], 1); avisar(b); };
 }
 
 // El fondo toma el tono de la colección que está en pantalla
@@ -79,3 +83,56 @@ vertical.onchange = elegirVideo; elegirVideo(); marcarPausa();
 $("#l-cerrar").onclick = () => $("#lupa").close();
 $("#l-img").onclick = e => { e.stopPropagation(); e.target.classList.toggle("cerca"); };
 $(".l-marco").onclick = () => $("#lupa").close();
+
+// Pedido: { código: cantidad }. Se guarda en el navegador del cliente.
+let pedido = {};
+try {
+  const g = JSON.parse(localStorage.getItem("litios-pedido")) || {};
+  Object.entries(g).forEach(([r, n]) => { if (PIEZAS[r] && n > 0) pedido[r] = Math.min(99, Math.floor(n)); });
+} catch {}
+
+function sumar(r, n) {
+  pedido[r] = Math.min(99, (pedido[r] || 0) + n);
+  if (pedido[r] < 1) delete pedido[r];
+  try { localStorage.setItem("litios-pedido", JSON.stringify(pedido)); } catch {}
+  pintarPedido();
+}
+let reloj;
+function avisar(b) {
+  b.textContent = "Agregado"; clearTimeout(reloj);
+  reloj = setTimeout(() => CATALOGO.forEach(pintar), 1400);
+}
+const nombreDe = ({ f, t }) => f.nombre + (f.tallas[t].n ? " " + f.tallas[t].n : "");
+
+function pintarPedido() {
+  const l = Object.entries(pedido);
+  const cuantas = l.reduce((s, [, n]) => s + n, 0), total = l.reduce((s, [r, n]) => s + n * PIEZAS[r].precio, 0);
+  $("#abrir-pedido").hidden = !cuantas;
+  $("#abrir-pedido").textContent = `Mi pedido (${cuantas})`;
+  $("#p-vacio").hidden = !!cuantas; $("#p-final").hidden = !cuantas;
+  $("#p-total").textContent = pesos(total);
+  $("#p-lista").replaceChildren(...l.map(([r, n]) => {
+    const p = PIEZAS[r], li = document.createElement("li"), que = `${nombreDe(p)}, ${p.i.c.toLowerCase()}`;
+    li.innerHTML = `<i style="--c:${muestra(p.i)}"></i>
+      <div><b>${nombreDe(p)}</b><span>${p.i.c}</span><span>Código ${r}</span></div>
+      <strong>${pesos(n * p.precio)}</strong>
+      <div class="cantidad"><button aria-label="Quitar uno: ${que}">−</button><output>${n}</output><button aria-label="Agregar uno: ${que}">+</button></div>`;
+    li.querySelectorAll("button").forEach((b, k) => b.onclick = () => {
+      sumar(r, k ? 1 : -1);
+      const pos = l.findIndex(x => x[0] === r), filas = $("#p-lista").children;
+      (filas[Math.min(pos, filas.length - 1)]?.querySelectorAll("button")[k] || $("#p-cerrar")).focus();
+    });
+    return li;
+  }));
+  const lineas = l.map(([r, n], k) => {
+    const p = PIEZAS[r];
+    return `${k + 1}. *${nombreDe(p)}*\nColor: ${p.i.c}\nCódigo: ${r}\nCantidad: ${n} x ${pesos(p.precio)} = ${pesos(n * p.precio)}`;
+  });
+  const msg = `Hola, quiero hacer este pedido de Litios:\n\n${lineas.join("\n\n")}\n\n*Total: ${pesos(total)}* (sin envío)`;
+  $("#p-enviar").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+$("#abrir-pedido").onclick = () => $("#pedido").showModal();
+$("#p-cerrar").onclick = $("#p-seguir").onclick = () => $("#pedido").close();
+$("#pedido").onclick = e => { if (e.target.id === "pedido") e.target.close(); };
+$("#p-vaciar").onclick = () => { pedido = {}; try { localStorage.removeItem("litios-pedido"); } catch {} pintarPedido(); $("#p-cerrar").focus(); };
+pintarPedido();

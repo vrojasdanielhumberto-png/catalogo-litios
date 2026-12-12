@@ -1,7 +1,6 @@
 /* Para cambiar un precio: edita el número que sigue a "precio:" (pesos, sin envío). */
-/* Número que recibe los pedidos, con indicativo y sin signos. Ej: "573001234567".
-   Vacío = WhatsApp le pregunta al cliente a quién enviarle el mensaje. */
-const WHATSAPP = "";
+/* Número que recibe los pedidos, con indicativo y sin signos. */
+const WHATSAPP = "573102485336";
 
 /* fotos: archivo en img/, ancho y alto, y qué muestra.
    luz: dónde está cada pieza en su foto, en % (x, y, medio ancho, medio alto). f = número de foto. */
