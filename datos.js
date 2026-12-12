@@ -5,7 +5,7 @@ const WHATSAPP = "573102485336";
 /* fotos: archivo en img/, ancho y alto, y qué muestra.
    luz: dónde está cada pieza en su foto, en % (x, y, medio ancho, medio alto). f = número de foto. */
 const CATALOGO = [
-  { id: "satin", corto: "Satín", grupo: "varas", tono: "#2b100b", nombre: "Vara 30 cm satín con cordón", nota: "Para vara larga de 30 cm",
+  { id: "satin", corto: "Satín", grupo: "varas", tono: "#2b100b", nombre: "Vara 30 cm satín con cordón", nota: "Grande, para vara larga de 30 cm",
     fotos: [["g-satin", 1800, 1094, "Cuatro fundas de satín para vara: azul rey, champaña, verde petróleo y vinotinto"]],
     tallas: [{ n: "", precio: 120000 }],
     items: [
@@ -13,7 +13,7 @@ const CATALOGO = [
       { c: "Champaña", hex: "#dcc1a0", ref: ["VA102"], luz: [36, 42, 17, 41] },
       { c: "Verde petróleo", hex: "#0c5a63", ref: ["VA103"], luz: [64, 43, 18, 40] },
       { c: "Vinotinto", hex: "#8c1a30", ref: ["VA104"], luz: [78, 54, 25, 36] } ] },
-  { id: "tela", corto: "Tela", grupo: "varas", tono: "#111b3d", nombre: "Vara 30 cm tela con cremallera", nota: "Para vara larga de 30 cm",
+  { id: "tela", corto: "Tela", grupo: "varas", tono: "#111b3d", nombre: "Vara 30 cm tela con cremallera", nota: "Grande, para vara larga de 30 cm",
     fotos: [["g-tela1", 1800, 1547, "Fundas de tela para vara en amarillo, azul cielo, menta y azul oscuro"],
             ["g-tela2", 1714, 1792, "Fundas de tela para vara en ocre, naranja y beige"]],
     tallas: [{ n: "", precio: 110000 }],
@@ -25,7 +25,7 @@ const CATALOGO = [
       { c: "Ocre", hex: "#c0782f", ref: ["VA205"], f: 1, luz: [29, 62, 12, 38] },
       { c: "Naranja", hex: "#f4481a", ref: ["VA206"], f: 1, luz: [52, 62, 13, 32] },
       { c: "Beige", hex: "#cdbba6", ref: ["VA207"], f: 1, luz: [74, 66, 13, 40] } ] },
-  { id: "diosas", corto: "Diosas", grupo: "varas", tono: "#0f2a22", nombre: "Vara Diosas 30 cm", nota: "Para vara larga de 30 cm",
+  { id: "diosas", corto: "Diosas", grupo: "varas", tono: "#0f2a22", nombre: "Vara Diosas 30 cm", nota: "Grande, para vara larga de 30 cm",
     fotos: [["g-diosas", 932, 1792, "Cuatro fundas Vara Diosas a dos colores, alrededor de una imagen de la Virgen"]],
     tallas: [{ n: "", precio: 100000 }],
     items: [

@@ -62,6 +62,7 @@ main,.coleccion,.fotos{background-color:inherit}
 .coleccion.alta.inversa{grid-template-columns:minmax(320px,28rem) auto}
 .coleccion.alta.inversa .fotos{order:2}
 .coleccion.sola{align-items:center}
+.coleccion{scroll-margin-top:100vh}
 .fotos{display:flex;justify-content:center;min-width:0;position:sticky;top:calc(var(--nav) + 1.5rem);z-index:2}
 .fotos .cuadro{flex:none;width:min(100%,calc(var(--alto)*var(--r) + 2*var(--mat)));cursor:zoom-in}
 .coleccion.alta .fotos .cuadro{width:calc(var(--alto)*var(--r) + 2*var(--mat))}
