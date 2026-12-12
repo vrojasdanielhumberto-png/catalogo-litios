@@ -4,4 +4,5 @@ Página del catálogo: https://vrojasdanielhumberto-png.github.io/catalogo-litio
 
 - `datos.js`: productos, colores, códigos, precios y número de WhatsApp. Es lo único que hay que tocar para actualizar precios.
 - `app.js`, `estilo.css`, `index.html`: la página.
-- `img/`: una foto por pieza y las fotos originales de grupo (`g-*`).
+- `img/`: fotos completas de cada colección (`g-*`) y video de portada.
+- `video/`: proyecto HyperFrames del video. `py generar.py` escribe las dos versiones; se renderiza con `npx hyperframes render` dentro de cada carpeta.

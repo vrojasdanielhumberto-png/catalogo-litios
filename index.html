@@ -4,56 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Litios · Catálogo y precios</title>
-<meta name="description" content="Varas, portales y bolsas para esferas Litios. Mira cada color de cerca, con su código y precio sin envío.">
+<meta name="description" content="Bordados Litios para varas, portales y esferas de cristal. Todos los colores con su código y precio sin envío.">
 <meta property="og:title" content="Litios · Catálogo y precios">
 <meta property="og:description" content="Varas, portales y bolsas para esferas. Cada color con su código y precio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vrojasdanielhumberto-png.github.io/catalogo-litios/">
 <meta property="og:image" content="https://vrojasdanielhumberto-png.github.io/catalogo-litios/img/portada.jpg">
-<meta name="theme-color" content="#0f3a36">
+<meta name="theme-color" content="#0b1b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a36'/%3E%3Cpath d='M11 7v17h11' fill='none' stroke='%23e2b34a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Italiana&display=swap">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <header class="portada">
-  <div class="portada-txt">
-    <p class="marca">Litios</p>
-    <h1>Cada color, de cerca</h1>
-    <p class="bajada">Varas, portales y bolsas para esferas, acolchados y bordados. Toca una pieza para verla en grande.</p>
-    <p class="nota">Precios en pesos colombianos, sin envío.</p>
+  <video id="video" muted loop playsinline autoplay preload="auto" poster="img/portada-h.webp" aria-hidden="true" tabindex="-1"></video>
+  <p class="marca">Litios</p>
+  <div class="saludo">
+    <h1>Un lugar sagrado para tus cristales</h1>
+    <p>Acolchados y bordados en hilo dorado para varas, portales y esferas de cristal.</p>
+    <nav class="entrar" aria-label="Colecciones">
+      <a href="#satin">Varas</a><a href="#portal">Portales</a><a href="#esfera">Esferas</a>
+    </nav>
   </div>
-  <img src="img/g-esfera.webp" width="1800" height="984" alt="Seis bolsas para esferas Litios de distintos colores junto a tres esferas de cristal" fetchpriority="high">
+  <button id="pausa" aria-label="Pausar el video" aria-pressed="false"></button>
 </header>
-<nav class="filtros" aria-label="Tipos de producto">
-  <button data-g="todo" aria-pressed="true">Todo</button>
-  <button data-g="varas" aria-pressed="false">Varas</button>
-  <button data-g="portales" aria-pressed="false">Portales</button>
-  <button data-g="esferas" aria-pressed="false">Esferas</button>
-</nav>
 <main id="catalogo"><noscript>Activa JavaScript para ver el catálogo.</noscript></main>
 <footer><p class="marca">Litios</p><p>Precios en pesos colombianos, sin envío.</p></footer>
 
-<dialog id="visor" aria-labelledby="v-nombre">
-  <div class="v-foto">
-    <img id="v-img" alt="">
-    <button class="ir" id="v-ant" aria-label="Color anterior">‹</button>
-    <button class="ir" id="v-sig" aria-label="Color siguiente">›</button>
-    <button class="ver" id="v-real" aria-pressed="false">Ver foto original</button>
-  </div>
-  <div class="v-info">
-    <button class="cerrar" id="v-cerrar" aria-label="Cerrar">×</button>
-    <h2 id="v-nombre"></h2>
-    <p class="v-color" id="v-color" aria-live="polite"></p>
-    <div class="tallas" id="v-tallas"></div>
-    <p class="v-precio"><strong id="v-precio"></strong><span>sin envío</span></p>
-    <div class="muestras" id="v-muestras" aria-label="Colores"></div>
-    <a class="pedir" id="v-pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    <p class="codigo">Código <b id="v-ref"></b></p>
-  </div>
+<dialog id="lupa" aria-label="Foto ampliada">
+  <button id="l-cerrar" aria-label="Cerrar">×</button>
+  <div class="l-marco"><img id="l-img" alt=""></div>
 </dialog>
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<script src="datos.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
