@@ -20,7 +20,7 @@ try {
 const tarjeta = f => {
   const [a, w, h] = f.fotos[0], menor = Math.min(...f.tallas.map(t => t.precio)), n = f.items.length;
   return `<li><a href="#${f.id}"><span class="cuadro" style="--tono:${f.tono}"><img src="img/${a}.webp" width="${w}" height="${h}" alt=""></span>
-    <b>${f.nombre}</b>${f.nota ? `<span>${f.nota}</span>` : ""}<span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : "Dragón bordado"}</span></a></li>`;
+    <b>${f.nombre}</b>${f.nota ? `<span>${f.nota}</span>` : ""}<span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : f.etiqueta || "Dragón bordado"}</span></a></li>`;
 };
 
 CATALOGO.forEach(f => {
@@ -35,7 +35,7 @@ CATALOGO.forEach(f => {
       `<button class="cuadro" style="--r:${(w / h).toFixed(4)}" aria-label="Ampliar foto: ${alt}"><span class="foto"><img src="img/${a}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}"><span class="luz"></span></span></button>`).join("")}</div>
     <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío${f.nota ? `<span class="medida">${f.nota}</span>` : ""}<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
-      ${uno ? `<p class="codigo"></p><p class="ayuda">Toca + para agregar a tu pedido.</p>` : `<p class="ayuda">Toca + en cada color que quieras pedir.</p><ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
+      ${uno ? `${f.detalle ? `<p class="codigo-detalle">${f.detalle}</p>` : ""}<p class="codigo"></p><p class="ayuda">Toca + para agregar a tu pedido.</p>` : `<p class="ayuda">Toca + en cada color que quieras pedir.</p><ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
       ${uno ? `<div class="poner grande"></div>` : ""}</div>`;
   $("#catalogo").append(s);
   s.querySelectorAll(".tallas button").forEach((b, n) => b.onclick = () => { estado[f.id].t = n; pintar(f); });
@@ -75,7 +75,7 @@ function pintar(f) {
 }
 
 // Pestañas: #todas, #varas, #portales, #esferas muestran tarjetas; #satin, #portal... muestran un solo producto
-const GRUPOS = { todas: "Todas las fundas", varas: "Varas", portales: "Portales", esferas: "Esferas" };
+const GRUPOS = { todas: "Todas las fundas", varas: "Varas", portales: "Portales", esferas: "Esferas", avatares: "Avatares" };
 function mostrarVista(mover) {
   const h = location.hash.slice(1), f = CATALOGO.find(x => x.id === h), g = f ? f.grupo : GRUPOS[h] ? h : "todas";
   cerrarGuia();
@@ -84,7 +84,7 @@ function mostrarVista(mover) {
   CATALOGO.forEach(x => document.getElementById(x.id).hidden = x !== f);
   document.querySelectorAll("#pestanas a").forEach(a => a.hash === "#" + g ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   const hermanos = CATALOGO.filter(x => x.grupo === g);
-  $("#hermanos").hidden = !f;
+  $("#hermanos").hidden = !f || hermanos.length < 2;
   if (f) $("#hermanos").innerHTML = hermanos.map(x => `<a href="#${x.id}"${x === f ? ' aria-current="true"' : ""}>${x.corto}</a>`).join("");
   else {
     $("#t-tienda").textContent = GRUPOS[g];
@@ -170,7 +170,7 @@ function pintarPedido() {
   const l = Object.entries(pedido);
   const cuantas = l.reduce((s, [, n]) => s + n, 0), total = l.reduce((s, [r, n]) => s + n * PIEZAS[r].precio, 0);
   $("#barra").hidden = !cuantas;
-  $("#b-cuantas").textContent = cuantas === 1 ? "1 funda" : `${cuantas} fundas`;
+  $("#b-cuantas").textContent = cuantas === 1 ? "1 producto" : `${cuantas} productos`;
   $("#b-total").textContent = pesos(total);
   $("#p-vacio").hidden = !!cuantas; $("#p-final").hidden = !cuantas;
   $("#p-total").textContent = pesos(total);

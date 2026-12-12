@@ -99,6 +99,7 @@ main,.coleccion,.fotos{background-color:inherit}
 .colores i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgb(243 239 230/.35);transition:box-shadow .3s}
 .colores li>button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--tono),0 0 0 5px var(--hilo)}
 .colores li>button[aria-pressed=true] span:first-of-type{color:var(--hilo)}
+.codigo-detalle{margin-top:1.3rem}
 .codigo{margin:1.4rem 0 0;color:var(--bruma)}
 .pedir{display:inline-block;background:var(--hilo);color:#1d1608;text-decoration:none;font-weight:600;padding:1rem 1.8rem;transition:background-color .3s}
 .pedir:hover{background:#f4d390}
@@ -145,6 +146,9 @@ footer{padding-bottom:6.5rem!important}
  #barra{justify-content:space-between}
  #barra p{display:grid}
  #barra b{line-height:1.1}
+ #pestanas{justify-content:space-evenly;gap:0;padding:0 .2rem}
+ #pestanas a{padding:0 .4rem;font-size:clamp(.92rem,4.1vw,1.05rem)}
+ .coleccion.ancha.sola{--alto:46svh}
  #vitrina li{--n:2}
  #hermanos{gap:.45rem;padding-inline:.6rem}
  #hermanos a{padding:0 .95rem}

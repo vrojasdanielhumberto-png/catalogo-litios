@@ -67,5 +67,10 @@ const CATALOGO = [
   { id: "esfera-dragon", corto: "Dragón", grupo: "esferas", tono: "#40101a", nombre: "Bolsa Esfera Dragón",
     fotos: [["g-bolsadragon", 1032, 1792, "Funda roja para esfera con un dragón dorado bordado y cordón dorado"]],
     tallas: [{ n: "6mm", precio: 140000 }, { n: "8mm", precio: 150000 }, { n: "10mm", precio: 155000 }],
-    items: [{ c: "Rojo con dragón bordado", hex: "#b51226", ref: ["ES401", "ES501", "ES601"] }] }
+    items: [{ c: "Rojo con dragón bordado", hex: "#b51226", ref: ["ES401", "ES501", "ES601"] }] },
+  { id: "avatar", corto: "Avatares", grupo: "avatares", tono: "#2c1440", nombre: "Estuches para Ser de Avatares", nota: "Juego de 8 estuches, tamaño grande", etiqueta: "8 colores en el juego",
+    fotos: [["g-avatares", 1206, 1096, "Ocho estuches en forma de pirámide con llavero de corazón: morado, azul claro, amarillo, rojo, verde, azul rey, rosado y azul cielo"]],
+    tallas: [{ n: "", precio: 840000 }],
+    detalle: "El precio es por los 8: morado, azul claro, amarillo, rojo, verde, azul rey, rosado y azul cielo.",
+    items: [{ c: "Juego de 8 colores", hex: "#6a1b8f", hex2: "#e2b51f", ref: ["AV101"] }] }
 ];
