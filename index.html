@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a36'/%3E%3Cpath d='M11 7v17h11' fill='none' stroke='%23e2b34a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Italiana&display=swap">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 <header class="portada">
@@ -32,13 +32,16 @@
 <main id="catalogo"><noscript>Activa JavaScript para ver el catálogo.</noscript></main>
 <footer><p class="marca">Litios</p><p>Los precios son de la funda, en pesos colombianos y sin envío. Los cristales no están incluidos.</p></footer>
 
-<button id="abrir-pedido" hidden></button>
+<div id="barra" role="region" aria-label="Mi pedido" hidden>
+  <p aria-live="polite"><span id="b-cuantas"></span><b id="b-total"></b></p>
+  <button id="abrir-pedido">Ver mi pedido</button>
+</div>
 
 <dialog id="pedido" aria-labelledby="p-titulo">
   <div class="p-hoja">
     <button id="p-cerrar" class="cerrar" aria-label="Cerrar">×</button>
     <h2 id="p-titulo">Mi pedido</h2>
-    <p id="p-vacio">Tu pedido está vacío. Elige un color y agrégalo.</p>
+    <p id="p-vacio">Tu pedido está vacío. Toca «Agregar» junto al color que te guste.</p>
     <ul id="p-lista"></ul>
     <div id="p-final">
       <p class="p-total"><span>Total sin envío</span><b id="p-total"></b></p>
@@ -53,7 +56,7 @@
   <button id="l-cerrar" class="cerrar" aria-label="Cerrar">×</button>
   <div class="l-marco"><img id="l-img" alt=""></div>
 </dialog>
-<script src="datos.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="datos.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

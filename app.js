@@ -7,6 +7,15 @@ const estado = {};   // por colección: { t: tamaño elegido, i: color elegido o
 const PIEZAS = {};
 CATALOGO.forEach(f => f.items.forEach(i => i.ref.forEach((r, t) => PIEZAS[r] = { f, i, t, precio: f.tallas[t].precio })));
 
+const nombreDe = ({ f, t }) => f.nombre + (f.tallas[t].n ? " " + f.tallas[t].n : "");
+
+// Pedido: { código: cantidad }. Se guarda en el navegador del cliente.
+let pedido = {};
+try {
+  const g = JSON.parse(localStorage.getItem("litios-pedido")) || {};
+  Object.entries(g).forEach(([r, n]) => { if (PIEZAS[r] && n > 0) pedido[r] = Math.min(99, Math.floor(n)); });
+} catch {}
+
 CATALOGO.forEach((f, orden) => {
   const uno = f.items.length === 1;
   estado[f.id] = { t: 0, i: uno ? 0 : null };
@@ -19,11 +28,11 @@ CATALOGO.forEach((f, orden) => {
       `<button class="cuadro" style="aspect-ratio:${w}/${h}" aria-label="Ampliar foto: ${alt}"><img src="img/${a}.webp" width="${w}" height="${h}" loading="${orden ? "lazy" : "eager"}" alt="${alt}"><span class="luz"></span></button>`).join("")}</div>
     <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
-      ${uno ? `<p class="codigo"></p>` : `<ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}</span><span class="ref"></span></button></li>`).join("")}</ul>`}
-      <button class="pedir"></button></div>`;
+      ${uno ? `<p class="codigo"></p>` : `<ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
+      ${uno ? `<div class="poner grande"></div>` : ""}</div>`;
   $("#catalogo").append(s);
   s.querySelectorAll(".tallas button").forEach((b, n) => b.onclick = () => { estado[f.id].t = n; pintar(f); });
-  s.querySelectorAll(".colores button").forEach((b, n) => b.onclick = () => {
+  s.querySelectorAll(".colores li > button").forEach((b, n) => b.onclick = () => {
     const e = estado[f.id]; e.i = e.i === n ? null : n; pintar(f);
     // en celular, muestra la foto donde cayó la luz si quedó fuera de la pantalla
     if (e.i !== null) {
@@ -43,7 +52,7 @@ function pintar(f) {
   const precio = pesos(f.tallas[t].precio), tam = f.tallas[t].n;
   s.querySelector(".precio b").textContent = precio;
   s.querySelectorAll(".tallas button").forEach((b, n) => b.setAttribute("aria-pressed", n === t));
-  s.querySelectorAll(".colores button").forEach((b, n) => {
+  s.querySelectorAll(".colores li > button").forEach((b, n) => {
     b.setAttribute("aria-pressed", n === i);
     b.querySelector(".ref").textContent = f.items[n].ref[t];
   });
@@ -57,10 +66,7 @@ function pintar(f) {
     l.style.setProperty("--rx", rx * 1.35 + "%"); l.style.setProperty("--ry", ry * 1.35 + "%");
     l.style.setProperty("--sombra", it && it.luz ? 1 : 0);
   });
-  const b = s.querySelector(".pedir");
-  b.disabled = !it;
-  b.textContent = !it ? "Elige un color" : f.items.length > 1 ? `Agregar ${it.c.toLowerCase()}` : "Agregar al pedido";
-  b.onclick = () => { sumar(it.ref[t], 1); avisar(b); };
+  s.querySelectorAll(".poner").forEach((c, n) => ponerControl(c, f, n));
 }
 
 // El fondo toma el tono de la colección que está en pantalla
@@ -84,31 +90,36 @@ $("#l-cerrar").onclick = () => $("#lupa").close();
 $("#l-img").onclick = e => { e.stopPropagation(); e.target.classList.toggle("cerca"); };
 $(".l-marco").onclick = () => $("#lupa").close();
 
-// Pedido: { código: cantidad }. Se guarda en el navegador del cliente.
-let pedido = {};
-try {
-  const g = JSON.parse(localStorage.getItem("litios-pedido")) || {};
-  Object.entries(g).forEach(([r, n]) => { if (PIEZAS[r] && n > 0) pedido[r] = Math.min(99, Math.floor(n)); });
-} catch {}
-
 function sumar(r, n) {
   pedido[r] = Math.min(99, (pedido[r] || 0) + n);
   if (pedido[r] < 1) delete pedido[r];
   try { localStorage.setItem("litios-pedido", JSON.stringify(pedido)); } catch {}
-  pintarPedido();
+  pintarPedido(); CATALOGO.forEach(pintar);
 }
-let reloj;
-function avisar(b) {
-  b.textContent = "Agregado"; clearTimeout(reloj);
-  reloj = setTimeout(() => CATALOGO.forEach(pintar), 1400);
+// "Agregar" se convierte en − cantidad + apenas la pieza entra al pedido
+function ponerControl(c, f, n) {
+  const i = f.items[n], r = i.ref[estado[f.id].t], hay = pedido[r] || 0, que = `${nombreDe(PIEZAS[r])}, ${i.c.toLowerCase()}`;
+  const cambiar = (d, cual) => {
+    if (f.items.length > 1) estado[f.id].i = n;   // la luz va a la pieza que se agrega
+    sumar(r, d);
+    (c.querySelector(cual) || c.querySelector("button")).focus({ preventScroll: true });
+  };
+  if (!hay) {
+    c.innerHTML = `<button class="agregar" aria-label="Agregar ${que}">Agregar</button>`;
+    c.firstChild.onclick = () => cambiar(1, ".mas");
+  } else {
+    c.innerHTML = `<div class="cantidad"><button class="menos" aria-label="Quitar uno: ${que}">−</button><output>${hay}</output><button class="mas" aria-label="Agregar uno: ${que}">+</button></div>`;
+    c.querySelector(".menos").onclick = () => cambiar(-1, ".menos");
+    c.querySelector(".mas").onclick = () => cambiar(1, ".mas");
+  }
 }
-const nombreDe = ({ f, t }) => f.nombre + (f.tallas[t].n ? " " + f.tallas[t].n : "");
 
 function pintarPedido() {
   const l = Object.entries(pedido);
   const cuantas = l.reduce((s, [, n]) => s + n, 0), total = l.reduce((s, [r, n]) => s + n * PIEZAS[r].precio, 0);
-  $("#abrir-pedido").hidden = !cuantas;
-  $("#abrir-pedido").textContent = `Mi pedido (${cuantas})`;
+  $("#barra").hidden = !cuantas;
+  $("#b-cuantas").textContent = cuantas === 1 ? "1 funda" : `${cuantas} fundas`;
+  $("#b-total").textContent = pesos(total);
   $("#p-vacio").hidden = !!cuantas; $("#p-final").hidden = !cuantas;
   $("#p-total").textContent = pesos(total);
   $("#p-lista").replaceChildren(...l.map(([r, n]) => {
@@ -134,5 +145,5 @@ function pintarPedido() {
 $("#abrir-pedido").onclick = () => $("#pedido").showModal();
 $("#p-cerrar").onclick = $("#p-seguir").onclick = () => $("#pedido").close();
 $("#pedido").onclick = e => { if (e.target.id === "pedido") e.target.close(); };
-$("#p-vaciar").onclick = () => { pedido = {}; try { localStorage.removeItem("litios-pedido"); } catch {} pintarPedido(); $("#p-cerrar").focus(); };
-pintarPedido();
+$("#p-vaciar").onclick = () => { pedido = {}; try { localStorage.removeItem("litios-pedido"); } catch {} pintarPedido(); CATALOGO.forEach(pintar); $("#p-cerrar").focus(); };
+pintarPedido(); CATALOGO.forEach(pintar);
