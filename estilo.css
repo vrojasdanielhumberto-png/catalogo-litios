@@ -44,6 +44,8 @@ img,video{display:block;max-width:100%}
 .ficha h2{font:400 clamp(2.2rem,3.7vw,3.7rem)/1.04 var(--t);text-wrap:balance}
 .precio{margin-top:1rem;font-size:1.05rem;color:var(--bruma)}
 .precio b{font-weight:500;font-size:1.7rem;color:var(--hilo);font-variant-numeric:tabular-nums;margin-right:.5rem}
+.precio span{display:block;margin-top:.2rem}
+.p-nota{color:var(--bruma);margin:-.5rem 0 1.1rem}
 .tallas{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1rem}
 .tallas button{padding:.6rem 0;min-height:44px;color:var(--bruma);border-bottom:1px solid transparent}
 .tallas button[aria-pressed=true]{color:var(--claro);border-color:var(--hilo)}

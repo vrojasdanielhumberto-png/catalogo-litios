@@ -17,7 +17,7 @@ CATALOGO.forEach((f, orden) => {
   s.style.setProperty("--tono", f.tono); s.dataset.tono = f.tono;
   s.innerHTML = `<div class="fotos">${f.fotos.map(([a, w, h, alt]) =>
       `<button class="cuadro" style="aspect-ratio:${w}/${h}" aria-label="Ampliar foto: ${alt}"><img src="img/${a}.webp" width="${w}" height="${h}" loading="${orden ? "lazy" : "eager"}" alt="${alt}"><span class="luz"></span></button>`).join("")}</div>
-    <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío</p>
+    <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
       ${uno ? `<p class="codigo"></p>` : `<ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}</span><span class="ref"></span></button></li>`).join("")}</ul>`}
       <button class="pedir"></button></div>`;
@@ -128,7 +128,7 @@ function pintarPedido() {
     const p = PIEZAS[r];
     return `${k + 1}. *${nombreDe(p)}*\nColor: ${p.i.c}\nCódigo: ${r}\nCantidad: ${n} x ${pesos(p.precio)} = ${pesos(n * p.precio)}`;
   });
-  const msg = `Hola, quiero hacer este pedido de Litios:\n\n${lineas.join("\n\n")}\n\n*Total: ${pesos(total)}* (sin envío)`;
+  const msg = `Hola, quiero hacer este pedido de Litios:\n\n${lineas.join("\n\n")}\n\n*Total: ${pesos(total)}* (solo fundas, sin envío)`;
   $("#p-enviar").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 $("#abrir-pedido").onclick = () => $("#pedido").showModal();

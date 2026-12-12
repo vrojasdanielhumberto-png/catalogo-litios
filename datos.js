@@ -6,7 +6,7 @@ const WHATSAPP = "573102485336";
    luz: dónde está cada pieza en su foto, en % (x, y, medio ancho, medio alto). f = número de foto. */
 const CATALOGO = [
   { id: "satin", grupo: "varas", tono: "#2b100b", nombre: "Vara 30 cm satín con cordón",
-    fotos: [["g-satin", 1800, 1094, "Cuatro bolsas de satín para vara: azul rey, champaña, verde petróleo y vinotinto"]],
+    fotos: [["g-satin", 1800, 1094, "Cuatro fundas de satín para vara: azul rey, champaña, verde petróleo y vinotinto"]],
     tallas: [{ n: "", precio: 120000 }],
     items: [
       { c: "Azul rey", hex: "#1c3fb4", ref: ["VA101"], luz: [21, 51, 24, 38] },
@@ -14,8 +14,8 @@ const CATALOGO = [
       { c: "Verde petróleo", hex: "#0c5a63", ref: ["VA103"], luz: [64, 43, 18, 40] },
       { c: "Vinotinto", hex: "#8c1a30", ref: ["VA104"], luz: [78, 54, 25, 36] } ] },
   { id: "tela", grupo: "varas", tono: "#111b3d", nombre: "Vara 30 cm tela con cremallera",
-    fotos: [["g-tela1", 1800, 1547, "Bolsas de tela para vara en amarillo, azul cielo, menta y azul oscuro"],
-            ["g-tela2", 1714, 1792, "Bolsas de tela para vara en ocre, naranja y beige"]],
+    fotos: [["g-tela1", 1800, 1547, "Fundas de tela para vara en amarillo, azul cielo, menta y azul oscuro"],
+            ["g-tela2", 1714, 1792, "Fundas de tela para vara en ocre, naranja y beige"]],
     tallas: [{ n: "", precio: 110000 }],
     items: [
       { c: "Amarillo", hex: "#f0b41c", ref: ["VA201"], luz: [29, 60, 14, 25] },
@@ -26,7 +26,7 @@ const CATALOGO = [
       { c: "Naranja", hex: "#f4481a", ref: ["VA206"], f: 1, luz: [52, 62, 13, 32] },
       { c: "Beige", hex: "#cdbba6", ref: ["VA207"], f: 1, luz: [74, 66, 13, 40] } ] },
   { id: "diosas", grupo: "varas", tono: "#0f2a22", nombre: "Vara Diosas",
-    fotos: [["g-diosas", 932, 1792, "Cuatro bolsas Vara Diosas a dos colores, alrededor de una imagen de la Virgen"]],
+    fotos: [["g-diosas", 932, 1792, "Cuatro fundas Vara Diosas a dos colores, alrededor de una imagen de la Virgen"]],
     tallas: [{ n: "", precio: 100000 }],
     items: [
       { c: "Verde limón y fucsia", hex: "#a5cf1e", hex2: "#d5187f", ref: ["VA301"], luz: [23, 43, 18, 22] },
@@ -34,7 +34,7 @@ const CATALOGO = [
       { c: "Azul y fucsia", hex: "#23479b", hex2: "#d5187f", ref: ["VA303"], luz: [23, 78, 21, 21] },
       { c: "Azul noche y lila", hex: "#3a4668", hex2: "#8da5e0", ref: ["VA304"], luz: [80, 78, 23, 21] } ] },
   { id: "portal", grupo: "portales", tono: "#0b2e2b", nombre: "Portal",
-    fotos: [["g-portal", 1800, 1056, "Nueve bolsas para portal en ocho colores, con dos portales de cristal al frente"]],
+    fotos: [["g-portal", 1800, 1056, "Nueve fundas para portal en ocho colores, con dos portales de cristal al frente"]],
     tallas: [{ n: "Grande", precio: 140000 }, { n: "Pequeño", precio: 120000 }],
     items: [
       { c: "Lila", hex: "#8a9de0", ref: ["PO101", "PO201"], luz: [18, 59, 13, 26] },
@@ -46,11 +46,11 @@ const CATALOGO = [
       { c: "Ciruela", hex: "#6a2c4a", ref: ["PO107", "PO207"], luz: [33, 32, 13, 28] },
       { c: "Camel", hex: "#bf8a44", ref: ["PO108", "PO208"], luz: [13, 33, 14, 31] } ] },
   { id: "portal-dragon", grupo: "portales", tono: "#3d0912", nombre: "Portal Dragón",
-    fotos: [["g-dragon", 1069, 1800, "Bolsa roja para portal con un dragón dorado bordado y una esfera de cristal"]],
+    fotos: [["g-dragon", 1069, 1800, "Funda roja para portal con un dragón dorado bordado y una esfera de cristal"]],
     tallas: [{ n: "Grande", precio: 165000 }, { n: "Pequeño", precio: 130000 }],
     items: [{ c: "Rojo con dragón bordado", hex: "#b51226", ref: ["PO301", "PO401"] }] },
   { id: "esfera", grupo: "esferas", tono: "#143a40", nombre: "Bolsa Esfera",
-    fotos: [["g-esfera", 1800, 984, "Seis bolsas para esfera de distintos colores junto a tres esferas de cristal"]],
+    fotos: [["g-esfera", 1800, 984, "Seis fundas para esfera de distintos colores junto a tres esferas de cristal"]],
     tallas: [{ n: "6mm", precio: 120000 }, { n: "8mm", precio: 130000 }, { n: "10mm", precio: 135000 }],
     items: [
       { c: "Menta", hex: "#45c9bd", ref: ["ES101", "ES201", "ES301"], luz: [14, 43, 12, 41] },
@@ -59,7 +59,7 @@ const CATALOGO = [
       { c: "Azul cielo", hex: "#3ea6dc", ref: ["ES104", "ES204", "ES304"], luz: [64, 47, 12, 48] },
       { c: "Rojo", hex: "#a81220", ref: ["ES105", "ES205", "ES305"], luz: [84, 58, 15, 44] } ] },
   { id: "esfera-dragon", grupo: "esferas", tono: "#40101a", nombre: "Bolsa Esfera Dragón",
-    fotos: [["g-bolsadragon", 1032, 1792, "Bolsa roja para esfera con un dragón dorado bordado y cordón dorado"]],
+    fotos: [["g-bolsadragon", 1032, 1792, "Funda roja para esfera con un dragón dorado bordado y cordón dorado"]],
     tallas: [{ n: "6mm", precio: 140000 }, { n: "8mm", precio: 150000 }, { n: "10mm", precio: 155000 }],
     items: [{ c: "Rojo con dragón bordado", hex: "#b51226", ref: ["ES401", "ES501", "ES601"] }] }
 ];
