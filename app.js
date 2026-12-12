@@ -16,16 +16,23 @@ try {
   Object.entries(g).forEach(([r, n]) => { if (PIEZAS[r] && n > 0) pedido[r] = Math.min(99, Math.floor(n)); });
 } catch {}
 
-CATALOGO.forEach((f, orden) => {
+// Vitrina: todos los productos de un vistazo
+$("#vitrina").innerHTML = CATALOGO.map(f => {
+  const [a, w, h] = f.fotos[0], menor = Math.min(...f.tallas.map(t => t.precio)), n = f.items.length;
+  return `<li><a href="#${f.id}"><span class="cuadro" style="--tono:${f.tono}"><img src="img/${a}.webp" width="${w}" height="${h}" alt=""></span>
+    <b>${f.nombre}</b><span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : "Dragón bordado"}</span></a></li>`;
+}).join("");
+
+CATALOGO.forEach(f => {
   const uno = f.items.length === 1;
   estado[f.id] = { t: 0, i: uno ? 0 : null };
   const alta = f.fotos[0][2] > f.fotos[0][1];
   const s = document.createElement("section");
   s.id = f.id;
-  s.className = "coleccion " + (f.fotos.length > 1 ? "ancha doble" : alta ? "alta" : "ancha") + (f.grupo === "portales" && alta ? " inversa" : "");
+  s.className = "coleccion " + (uno ? "sola " : "") + (f.fotos.length > 1 ? "ancha doble" : alta ? "alta" : "ancha") + (f.grupo === "portales" && alta ? " inversa" : "");
   s.style.setProperty("--tono", f.tono); s.dataset.tono = f.tono;
   s.innerHTML = `<div class="fotos">${f.fotos.map(([a, w, h, alt]) =>
-      `<button class="cuadro" style="aspect-ratio:${w}/${h}" aria-label="Ampliar foto: ${alt}"><img src="img/${a}.webp" width="${w}" height="${h}" loading="${orden ? "lazy" : "eager"}" alt="${alt}"><span class="luz"></span></button>`).join("")}</div>
+      `<button class="cuadro" style="--r:${(w / h).toFixed(4)}" aria-label="Ampliar foto: ${alt}"><span class="foto"><img src="img/${a}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt}"><span class="luz"></span></span></button>`).join("")}</div>
     <div class="ficha"><h2>${f.nombre}</h2><p class="precio"><b></b>sin envío<span>Solo la funda, no incluye el cristal</span></p>
       <div class="tallas" role="group" aria-label="Tamaño">${f.tallas.length > 1 ? f.tallas.map(t => `<button>${t.n}</button>`).join("") : ""}</div>
       ${uno ? `<p class="codigo"></p><p class="ayuda">Toca + para agregar a tu pedido.</p>` : `<p class="ayuda">Toca + en cada color que quieras pedir.</p><ul class="colores">${f.items.map(i => `<li><button><i style="--c:${muestra(i)}"></i><span>${i.c}<small class="ref"></small></span></button><div class="poner"></div></li>`).join("")}</ul>`}
@@ -69,7 +76,7 @@ function pintar(f) {
 
 // El fondo toma el tono de la colección que está en pantalla
 const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.body.style.backgroundColor = e.target.dataset.tono || "#0b1b22"; }), { rootMargin: "-50% 0px -50% 0px" });
-document.querySelectorAll(".coleccion, .portada").forEach(s => ojo.observe(s));
+document.querySelectorAll(".coleccion, .portada, .tienda").forEach(s => ojo.observe(s));
 
 // Video de portada
 const v = $("#video"), vertical = matchMedia("(max-aspect-ratio: 4/5)");
@@ -119,6 +126,9 @@ function cerrarGuia() { guia = null; clearTimeout(relojGuia); $("#flecha").hidde
 const tapada = c => c.getBoundingClientRect().bottom < innerHeight * .3;
 function avisarFoto(f) {
   const i = estado[f.id].i, foto = i !== null && document.querySelectorAll(`#${f.id} .cuadro`)[f.items[i].f || 0];
+  // si hay varias fotos en fila (celular), pasa a la del color elegido sin mover la página
+  const fila = foto && foto.parentElement;
+  if (fila && fila.scrollWidth > fila.clientWidth + 2) fila.scrollTo({ left: foto.offsetLeft - (fila.clientWidth - foto.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if (f.items.length === 1 || !foto || !tapada(foto)) return cerrarGuia();
   guia = { foto };
   $("#flecha").textContent = "↑ Mira el color aquí arriba"; $("#flecha").hidden = false;

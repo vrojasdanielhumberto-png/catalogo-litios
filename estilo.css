@@ -25,18 +25,40 @@ img,video{display:block;max-width:100%}
 #pausa::before{content:"";width:12px;height:14px;border:solid var(--claro);border-width:0 4px}
 #pausa[aria-pressed=true]::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--claro);width:0;height:0;margin-left:3px}
 
-.coleccion{padding:clamp(3.5rem,9vw,8rem) var(--borde);display:grid;gap:clamp(1.6rem,3.6vw,4rem);align-items:center;max-width:1760px;margin:auto}
-.coleccion.ancha{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
-.coleccion.alta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.coleccion.alta .fotos{justify-self:end}
-.coleccion.alta .cuadro{width:auto;max-width:100%;height:min(84vh,860px)}
-.coleccion.alta.inversa .fotos{order:2;justify-self:start}
-.coleccion.alta.inversa .ficha{justify-self:end}
-.fotos{display:grid;gap:clamp(.8rem,1.4vw,1.4rem);min-width:0}
-/* La foto va siempre completa, con su proporción real */
-.cuadro{position:relative;display:block;width:100%;padding:0;overflow:hidden;cursor:zoom-in}
-.cuadro img{width:100%;height:100%}
-.doble .fotos{grid-template-columns:1800fr 1473fr}
+/* Marco: tela acolchada con pespunte dorado, como las fundas. La foto va siempre completa. */
+.cuadro{--mat:clamp(15px,1.7vw,24px);position:relative;display:block;padding:var(--mat);border-radius:18px;
+ background-color:color-mix(in srgb,var(--tono) 84%,#fff);background-color:oklch(from var(--tono) calc(l + .1) calc(c*1.35) h);
+ background-image:repeating-linear-gradient(45deg,rgb(0 0 0/.2) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,rgb(0 0 0/.2) 0 1px,transparent 1px 15px);
+ box-shadow:0 22px 50px -14px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.16)}
+.cuadro::before{content:"";position:absolute;inset:calc(var(--mat)*.42);border:1.5px dashed var(--hilo);border-radius:13px;pointer-events:none}
+.foto{position:relative;display:block;width:100%;aspect-ratio:var(--r);overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px rgb(0 0 0/.45),0 3px 12px rgb(0 0 0/.45)}
+.foto img{width:100%;height:100%}
+
+.tienda{padding:clamp(3.5rem,7vw,6rem) var(--borde) clamp(1rem,3vw,3rem);max-width:1500px;margin:auto}
+.tienda h2{font:400 clamp(2.2rem,3.7vw,3.7rem)/1.04 var(--t);text-align:center}
+#vitrina{list-style:none;padding:0;margin-top:clamp(1.6rem,3vw,2.8rem);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.6rem,2.6vw,2.6rem) clamp(.9rem,2vw,2rem)}
+#vitrina li{--n:4;width:calc((100% - (var(--n) - 1)*clamp(.9rem,2vw,2rem))/var(--n) - .1px)}
+#vitrina a{display:grid;text-decoration:none;line-height:1.35}
+#vitrina .cuadro{--mat:clamp(13px,1.3vw,19px);aspect-ratio:1;margin-bottom:.9rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#vitrina a:hover .cuadro{transform:translateY(-5px)}
+#vitrina img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 9px rgb(0 0 0/.5))}
+#vitrina b{font-weight:500;font-size:1.06rem}
+#vitrina a>span:not(.cuadro){color:var(--bruma)}
+#vitrina a>span.v-precio:not(.cuadro){color:var(--hilo);font-variant-numeric:tabular-nums;margin-top:.15rem}
+
+/* El color de fondo se hereda del body para que la foto fija tape la lista al pasar */
+main,.coleccion,.fotos{background-color:inherit}
+.coleccion{--alto:min(72svh,720px);padding:clamp(3rem,7vw,6.5rem) var(--borde);display:grid;gap:clamp(1.8rem,4.5vw,5rem);align-items:start;justify-content:center;max-width:1500px;margin:auto}
+.coleccion.ancha{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr)}
+.coleccion.alta{grid-template-columns:auto minmax(320px,28rem)}
+.coleccion.alta.inversa{grid-template-columns:minmax(320px,28rem) auto}
+.coleccion.alta.inversa .fotos{order:2}
+.coleccion.sola{align-items:center}
+.fotos{display:flex;justify-content:center;min-width:0;position:sticky;top:clamp(1.5rem,6vh,4rem);z-index:2}
+.fotos .cuadro{flex:none;width:min(100%,calc(var(--alto)*var(--r) + 2*var(--mat)));cursor:zoom-in}
+.coleccion.alta .fotos .cuadro{width:calc(var(--alto)*var(--r) + 2*var(--mat))}
+.doble .fotos{gap:1.1rem}
+.doble .fotos .cuadro{width:calc((100% - 1.1rem - 4*var(--mat))*var(--r)/2.1200 + 2*var(--mat))}
 .luz{position:absolute;inset:0;pointer-events:none;--x:50%;--y:50%;--rx:90%;--ry:90%;--sombra:0;
  background:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),transparent 62%,rgb(6 14 18/calc(var(--sombra)*.72)) 118%);
  transition:--x .9s cubic-bezier(.3,.7,.2,1),--y .9s cubic-bezier(.3,.7,.2,1),--rx .9s cubic-bezier(.3,.7,.2,1),--ry .9s cubic-bezier(.3,.7,.2,1),--sombra .7s ease,background-color .7s ease}
@@ -113,13 +135,19 @@ footer{padding-bottom:6.5rem!important}
  #barra{justify-content:space-between}
  #barra p{display:grid}
  #barra b{line-height:1.1}
- .coleccion,.coleccion.ancha,.coleccion.alta{grid-template-columns:minmax(0,1fr);padding-inline:0;gap:1.6rem}
- .coleccion .ficha,.coleccion.alta.inversa .ficha{padding-inline:var(--borde);max-width:none;justify-self:stretch}
- .coleccion.alta .fotos,.coleccion.alta.inversa .fotos{order:0;justify-self:center}
- .coleccion.alta .cuadro{height:min(76svh,640px)}
- .doble .fotos{grid-template-columns:1fr}
- .coleccion.ancha:not(.doble) .fotos{position:sticky;top:0;z-index:2;align-self:start}
+ #vitrina li{--n:2}
+ .coleccion,.coleccion.ancha,.coleccion.alta,.coleccion.alta.inversa{--alto:40svh;grid-template-columns:minmax(0,1fr);padding-inline:0;gap:1.1rem}
+ .coleccion .ficha{padding-inline:var(--borde);max-width:none}
+ .coleccion.alta.inversa .fotos{order:0}
+ .fotos{top:0;padding:.9rem var(--borde) 1.1rem}
+ .coleccion.alta.sola,.coleccion.alta.inversa.sola{--alto:46svh}
+ .coleccion.sola .fotos{position:static}
+ .doble .fotos{--alto:min(36svh,62vw);gap:.8rem;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .doble .fotos::-webkit-scrollbar{display:none}
+ .doble .fotos .cuadro{width:calc(var(--alto)*var(--r) + 2*var(--mat));scroll-snap-align:center}
  .pedir{display:block;width:100%;text-align:center}
  #pausa{bottom:auto;top:1.1rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.luz{transition:none!important}}
+
+@media(max-width:860px) and (max-height:520px){.fotos{position:static}.coleccion{--alto:80svh}}
