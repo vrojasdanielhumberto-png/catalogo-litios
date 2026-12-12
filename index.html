@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-v="7">
+<html lang="es" data-v="8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3a36'/%3E%3Cpath d='M11 7v17h11' fill='none' stroke='%23e2b34a' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Italiana&display=swap">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=8">
 </head>
 <body>
 <header class="portada">
@@ -24,11 +24,15 @@
     <h1>Un lugar sagrado para tus cristales</h1>
     <p>Fundas acolchadas y bordadas en hilo dorado para varas, portales y esferas de cristal.</p>
     <nav class="entrar" aria-label="Colecciones">
-      <a href="#satin">Varas</a><a href="#portal">Portales</a><a href="#esfera">Esferas</a>
+      <a href="#varas">Varas</a><a href="#portales">Portales</a><a href="#esferas">Esferas</a>
     </nav>
   </div>
   <button id="pausa" aria-label="Pausar el video" aria-pressed="false"></button>
 </header>
+<nav id="pestanas" aria-label="Categorías">
+  <a href="#todas">Todas</a><a href="#varas">Varas</a><a href="#portales">Portales</a><a href="#esferas">Esferas</a>
+</nav>
+<nav id="hermanos" aria-label="Modelos" hidden></nav>
 <section class="tienda" aria-labelledby="t-tienda">
   <h2 id="t-tienda">Todas las fundas</h2>
   <ul id="vitrina"></ul>
@@ -62,7 +66,7 @@
   <button id="l-cerrar" class="cerrar" aria-label="Cerrar">×</button>
   <div class="l-marco"><img id="l-img" alt=""></div>
 </dialog>
-<script src="datos.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="datos.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

@@ -16,12 +16,12 @@ try {
   Object.entries(g).forEach(([r, n]) => { if (PIEZAS[r] && n > 0) pedido[r] = Math.min(99, Math.floor(n)); });
 } catch {}
 
-// Vitrina: todos los productos de un vistazo
-$("#vitrina").innerHTML = CATALOGO.map(f => {
+// Tarjetas de la tienda
+const tarjeta = f => {
   const [a, w, h] = f.fotos[0], menor = Math.min(...f.tallas.map(t => t.precio)), n = f.items.length;
   return `<li><a href="#${f.id}"><span class="cuadro" style="--tono:${f.tono}"><img src="img/${a}.webp" width="${w}" height="${h}" alt=""></span>
     <b>${f.nombre}</b><span class="v-precio">${f.tallas.length > 1 ? "Desde " : ""}${pesos(menor)}</span><span>${n > 1 ? n + " colores" : "Dragón bordado"}</span></a></li>`;
-}).join("");
+};
 
 CATALOGO.forEach(f => {
   const uno = f.items.length === 1;
@@ -74,9 +74,26 @@ function pintar(f) {
   s.querySelectorAll(".poner").forEach((c, n) => ponerControl(c, f, n));
 }
 
-// El fondo toma el tono de la colección que está en pantalla
-const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.body.style.backgroundColor = e.target.dataset.tono || "#0b1b22"; }), { rootMargin: "-50% 0px -50% 0px" });
-document.querySelectorAll(".coleccion, .portada, .tienda").forEach(s => ojo.observe(s));
+// Pestañas: #todas, #varas, #portales, #esferas muestran tarjetas; #satin, #portal... muestran un solo producto
+const GRUPOS = { todas: "Todas las fundas", varas: "Varas", portales: "Portales", esferas: "Esferas" };
+function mostrarVista(mover) {
+  const h = location.hash.slice(1), f = CATALOGO.find(x => x.id === h), g = f ? f.grupo : GRUPOS[h] ? h : "todas";
+  cerrarGuia();
+  $(".portada").hidden = !!f || g !== "todas";
+  $(".tienda").hidden = !!f;
+  CATALOGO.forEach(x => document.getElementById(x.id).hidden = x !== f);
+  document.querySelectorAll("#pestanas a").forEach(a => a.hash === "#" + g ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  const hermanos = CATALOGO.filter(x => x.grupo === g);
+  $("#hermanos").hidden = !f;
+  if (f) $("#hermanos").innerHTML = hermanos.map(x => `<a href="#${x.id}"${x === f ? ' aria-current="true"' : ""}>${x.corto}</a>`).join("");
+  else {
+    $("#t-tienda").textContent = GRUPOS[g];
+    $("#vitrina").innerHTML = (g === "todas" ? CATALOGO : hermanos).map(tarjeta).join("");
+  }
+  document.body.style.backgroundColor = f ? f.tono : "#0b1b22";
+  if (mover) scrollTo({ top: $(".portada").hidden ? 0 : $(".portada").offsetHeight, behavior: "instant" });
+}
+addEventListener("hashchange", () => mostrarVista(true));
 
 // Video de portada
 const v = $("#video"), vertical = matchMedia("(max-aspect-ratio: 4/5)");
@@ -182,6 +199,8 @@ $("#p-cerrar").onclick = $("#p-seguir").onclick = () => $("#pedido").close();
 $("#pedido").onclick = e => { if (e.target.id === "pedido") e.target.close(); };
 $("#p-vaciar").onclick = () => { pedido = {}; try { localStorage.removeItem("litios-pedido"); } catch {} pintarPedido(); CATALOGO.forEach(pintar); $("#p-cerrar").focus(); };
 pintarPedido(); CATALOGO.forEach(pintar);
+
+mostrarVista(!!location.hash);
 
 // Si el celular tenía guardada una versión vieja, carga la nueva
 const VERSION = document.documentElement.dataset.v;
