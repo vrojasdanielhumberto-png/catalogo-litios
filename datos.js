@@ -68,9 +68,21 @@ const CATALOGO = [
     fotos: [["g-bolsadragon", 1032, 1792, "Funda roja para esfera con un dragón dorado bordado y cordón dorado"]],
     tallas: [{ n: "6mm", precio: 140000 }, { n: "8mm", precio: 150000 }, { n: "10mm", precio: 155000 }],
     items: [{ c: "Rojo con dragón bordado", hex: "#b51226", ref: ["ES401", "ES501", "ES601"] }] },
-  { id: "avatar", corto: "Avatares", grupo: "avatares", tono: "#2c1440", nombre: "Estuches para Ser de Avatares", nota: "Juego de 8 estuches, tamaño grande", etiqueta: "8 colores en el juego",
+  { id: "avatar", corto: "Juego de 8", grupo: "avatares", tono: "#2c1440", nombre: "Estuches para Ser de Avatares", nota: "Juego de 8 estuches, tamaño grande", etiqueta: "8 colores en el juego",
     fotos: [["g-avatares", 1206, 1096, "Ocho estuches en forma de pirámide con llavero de corazón: morado, azul claro, amarillo, rojo, verde, azul rey, rosado y azul cielo"]],
     tallas: [{ n: "", precio: 840000 }],
     detalle: "El precio es por los 8: morado, azul claro, amarillo, rojo, verde, azul rey, rosado y azul cielo.",
-    items: [{ c: "Juego de 8 colores", hex: "#6a1b8f", hex2: "#e2b51f", ref: ["AV101"] }] }
+    items: [{ c: "Juego de 8 colores", hex: "#6a1b8f", hex2: "#e2b51f", ref: ["AV101"] }] },
+  { id: "avatar-individual", corto: "Individual", grupo: "avatares", tono: "#2c1440", nombre: "Estuche para Ser de Avatar, individual", nota: "Precio por unidad, tamaño grande",
+    fotos: [["g-avatares", 1206, 1096, "Estuches en forma de pirámide con llavero de corazón, en ocho colores"]],
+    tallas: [{ n: "", precio: 120000 }],
+    items: [
+      { c: "Morado", hex: "#6f1a94", ref: ["AV201"], luz: [18, 26, 13, 17] },
+      { c: "Azul claro", hex: "#bcd3ea", ref: ["AV202"], luz: [34, 18, 13, 17] },
+      { c: "Amarillo", hex: "#e8b81f", ref: ["AV203"], luz: [57, 18, 13, 17] },
+      { c: "Rojo", hex: "#cf1730", ref: ["AV204"], luz: [79, 25, 13, 17] },
+      { c: "Verde", hex: "#0f7a55", ref: ["AV205"], luz: [83, 47, 13, 17] },
+      { c: "Azul rey", hex: "#1636b0", ref: ["AV206"], luz: [81, 83, 13, 17] },
+      { c: "Rosado", hex: "#dcbccb", ref: ["AV207"], luz: [36, 84, 13, 17] },
+      { c: "Azul cielo", hex: "#1fa3dc", ref: ["AV208"], luz: [18, 52, 13, 17] } ] }
 ];
