@@ -3,6 +3,7 @@
 Página del catálogo: https://vrojasdanielhumberto-png.github.io/catalogo-litios/
 
 - `datos.js`: productos, colores, códigos, precios y número de WhatsApp. Es lo único que hay que tocar para actualizar precios.
+- Dólares: salen solos con la TRM oficial del día más el ajuste de `datos.js` (`AJUSTE_DOLAR`).
 - Pedido: el cliente suma piezas y al final se abre WhatsApp con la lista escrita (número en `datos.js`).
 - `app.js`, `estilo.css`, `index.html`: la página.
 - `img/`: fotos completas de cada colección (`g-*`) y video de portada.

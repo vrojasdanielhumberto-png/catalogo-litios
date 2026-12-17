@@ -52,7 +52,8 @@ img,video{display:block;max-width:100%}
 #vitrina b,#vitrina a>span:not(.cuadro){display:block;overflow-wrap:anywhere}
 #vitrina b{font-weight:500;font-size:1.06rem}
 #vitrina a>span:not(.cuadro){color:var(--bruma)}
-#vitrina a>span.v-precio:not(.cuadro){color:var(--hilo);font-variant-numeric:tabular-nums;margin-top:.15rem}
+#vitrina a>span.v-precio:not(.cuadro){color:var(--hilo);font-variant-numeric:tabular-nums;margin-top:.15rem;font-weight:600}
+#vitrina a>span.v-cop:not(.cuadro){color:var(--claro);font-variant-numeric:tabular-nums}
 
 /* El color de fondo se hereda del body para que la foto fija tape la lista al pasar */
 main,.coleccion,.fotos{background-color:inherit}
@@ -75,8 +76,10 @@ main,.coleccion,.fotos{background-color:inherit}
 .ficha{max-width:30rem;min-width:0}
 .ficha h2{font:400 clamp(2.2rem,3.7vw,3.7rem)/1.04 var(--t);text-wrap:balance}
 .precio{margin-top:1rem;font-size:1.05rem;color:var(--bruma)}
-.precio b{font-weight:500;font-size:1.7rem;color:var(--hilo);font-variant-numeric:tabular-nums;margin-right:.5rem}
+.precio b{font-weight:500;font-size:1.9rem;line-height:1.15;color:var(--hilo);font-variant-numeric:tabular-nums}
 .precio span{display:block;margin-top:.2rem}
+.precio .valor{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1rem}
+.precio .cop{margin:0;font-size:1.25rem;color:var(--claro);font-variant-numeric:tabular-nums}
 .precio .medida{color:var(--claro);font-weight:600}
 .p-nota{color:var(--bruma);margin:-.5rem 0 1.1rem}
 .tallas{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1rem}
@@ -116,6 +119,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 @keyframes subir{from{transform:translateY(100%)}}
 #barra p{display:flex;align-items:baseline;gap:.2rem 1rem;font-variant-numeric:tabular-nums}
 #barra b{font-size:1.35rem;font-weight:600}
+#barra small{display:inline-block;margin-left:.7rem;font-size:1rem;font-weight:500}
 #abrir-pedido{background:var(--noche,#0f3a36);color:#fff;font-weight:600;padding:.9rem 1.6rem;min-height:48px}
 #barra :focus-visible{outline-color:#0f3a36}
 #pedido{margin:0 0 0 auto;width:min(480px,100vw);background:#10252b}
@@ -134,7 +138,9 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 .cantidad output{min-width:2.4rem;text-align:center;font-variant-numeric:tabular-nums}
 #p-final{margin-top:auto;padding-top:1.6rem}
 .p-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.1rem}
-.p-total b{font-size:1.8rem}
+.p-total b{font-size:1.8rem;line-height:1.2;text-align:right}
+#p-lista strong{text-align:right}
+#p-lista strong small,.p-total small{display:block;font-size:1rem;color:var(--claro)}
 #p-enviar{display:block;text-align:center}
 .p-otros{display:flex;justify-content:space-between;margin-top:.6rem}
 .p-otros button{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--bruma)}
@@ -145,7 +151,8 @@ footer{padding-bottom:6.5rem!important}
  .poner.grande{width:100%}
  #barra{justify-content:space-between}
  #barra p{display:grid}
- #barra b{line-height:1.1}
+ #barra b{line-height:1.15}
+ #barra small{display:block;margin:0}
  #pestanas{justify-content:space-evenly;gap:0;padding:0 .2rem}
  #pestanas a{padding:0 .4rem;font-size:clamp(.92rem,4.1vw,1.05rem)}
  .coleccion.ancha.sola{--alto:46svh}

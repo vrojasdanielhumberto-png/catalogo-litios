@@ -2,6 +2,11 @@
 /* Número que recibe los pedidos, con indicativo y sin signos. */
 const WHATSAPP = "573102485336";
 
+/* Dólares: precio en pesos ÷ (TRM oficial del día + AJUSTE_DOLAR). La TRM se lee sola cada día.
+   TRM_RESPALDO solo se usa si la fuente oficial no responde. */
+const AJUSTE_DOLAR = 100;
+const TRM_RESPALDO = { valor: 3476.11, dia: "2026-12-17" };
+
 /* fotos: archivo en img/, ancho y alto, y qué muestra.
    luz: dónde está cada pieza en su foto, en % (x, y, medio ancho, medio alto). f = número de foto. */
 const CATALOGO = [
